@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>愛車写真集 - ホンダ CR-Z</title>
+  <meta name="description" content="白犬の愛車 ホンダ CR-Z ZF1 の写真集">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+  <div class="scroll-to-top" id="scrollToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s; animation-duration: 15s;"></div>
+  <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 2s; animation-duration: 12s;"></div>
+  <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 4s; animation-duration: 13s;"></div>
+  <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 1s; animation-duration: 14s;"></div>
+  <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 3s; animation-duration: 16s;"></div>
+
+  <div class="gallery-container">
+    <!-- ヘッダー -->
+    <header class="gallery-header">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        戻る
+      </a>
+      <h1>愛車写真集</h1>
+      <p class="car-info">ホンダ CR-Z ZF1</p>
+    </header>
+
+    <!-- 写真グリッド -->
+    <div class="photo-grid">
+      <div class="photo-item" data-index="0">
+        <img src="img/car/PXL_20251230_072248639~3.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="1">
+        <img src="img/car/PXL_20251231_045834881.MP~2.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="2">
+        <img src="img/car/PXL_20251231_060353930.PORTRAIT.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="3">
+        <img src="img/car/PXL_20251231_061336034.PORTRAIT.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="4">
+        <img src="img/car/PXL_20251231_061400115.PORTRAIT.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="5">
+        <img src="img/car/PXL_20260108_062220665.MP.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="6">
+        <img src="img/car/PXL_20260108_063230027.MP-EFFECTS.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="7">
+        <img src="img/car/PXL_20260124_022841145.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="8">
+        <img src="img/car/PXL_20260124_022940858.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="9">
+        <img src="img/car/PXL_20260216_121952244.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="10">
+        <img src="img/car/PXL_20260217_152954880~2.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="11">
+        <img src="img/car/PXL_20260218_092709007.MP.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="12">
+        <img src="img/car/PXL_20260218_170406969.MP.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="13">
+        <img src="img/car/PXL_20260222_093416032~2.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="14">
+        <img src="img/car/IMG_20260219_033001_879.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="15">
+        <img src="img/car/IMG_20260219_033004_354.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="16">
+        <img src="img/car/IMG_20260219_033010_113.jpg" alt="CR-Z" loading="lazy">
+      </div>
+      <div class="photo-item" data-index="17">
+        <img src="img/car/IMG_20260219_033015_085.jpg" alt="CR-Z" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- モーダル -->
+  <div class="modal" id="photoModal">
+    <span class="modal-close">&times;</span>
+    <div class="modal-content">
+      <button class="modal-nav modal-prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <img id="modalImage" src="" alt="Car Photo">
+      <button class="modal-nav modal-next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+    <div class="modal-counter">
+      <span id="modalCounter">1 / 18</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/common.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

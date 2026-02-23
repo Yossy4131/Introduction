@@ -1,0 +1,317 @@
+/* Gallery Page Specific Styles - 写真集ページ専用スタイル */
+
+body {
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.gallery-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.back-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: rgba(0, 184, 212, 0.1);
+  border: 1px solid rgba(0, 184, 212, 0.2);
+  border-radius: 25px;
+  text-decoration: none;
+  color: #0288d1;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  background: rgba(0, 184, 212, 0.2);
+  border-color: rgba(0, 184, 212, 0.4);
+  transform: translateX(-5px);
+}
+
+.gallery-header h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #0288d1 0%, #00b8d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.car-info {
+  font-size: 18px;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* Photo Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.photo-item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 184, 212, 0.2);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.photo-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 184, 212, 0.2);
+  border-color: rgba(0, 184, 212, 0.4);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Placeholder styling */
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 184, 212, 0.05), rgba(2, 136, 209, 0.05));
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.photo-placeholder i {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.photo-placeholder p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Upload Info */
+.upload-info {
+  background: rgba(0, 184, 212, 0.05);
+  border: 1px solid rgba(0, 184, 212, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.upload-info i {
+  font-size: 24px;
+  color: #0288d1;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.upload-info p {
+  color: rgba(0, 0, 0, 0.7);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 50px rgba(0, 184, 212, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  font-size: 50px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10001;
+  transition: all 0.3s ease;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #00b8d4;
+  transform: rotate(90deg);
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 184, 212, 0.2);
+  border: 2px solid rgba(0, 184, 212, 0.4);
+  color: #fff;
+  font-size: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.modal-nav:hover {
+  background: rgba(0, 184, 212, 0.4);
+  border-color: rgba(0, 184, 212, 0.6);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.modal-prev {
+  left: -80px;
+}
+
+.modal-next {
+  right: -80px;
+}
+
+.modal-counter {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 184, 212, 0.2);
+  border: 1px solid rgba(0, 184, 212, 0.4);
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gallery-header h1 {
+    font-size: 32px;
+  }
+
+  .back-link {
+    position: static;
+    margin-bottom: 20px;
+    display: inline-flex;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+  }
+
+  .modal-nav {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .modal-prev {
+    left: 10px;
+  }
+
+  .modal-next {
+    right: 10px;
+  }
+
+  .modal-close {
+    top: 20px;
+    right: 20px;
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 15px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-info {
+    flex-direction: column;
+  }
+}
