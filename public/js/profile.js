@@ -105,17 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Badge interaction
-  const badge = document.querySelector('.badge');
-  if (badge) {
-    badge.addEventListener('click', () => {
-      badge.style.animation = 'pulse 0.5s ease';
-      setTimeout(() => {
-        badge.style.animation = '';
-      }, 500);
-    });
-  }
-
   // Info items hover effect
   const infoItems = document.querySelectorAll('.info-item');
   infoItems.forEach(item => {

@@ -1,52 +1,5 @@
 // Common JavaScript Functions - 共通機能
 
-// Custom cursor
-function initCustomCursor() {
-  const cursor = document.querySelector('.cursor');
-  const cursorFollower = document.querySelector('.cursor-follower');
-  
-  if (!cursor || !cursorFollower) return;
-  
-  let mouseX = 0, mouseY = 0;
-  let followerX = 0, followerY = 0;
-  
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top = mouseY + 'px';
-  });
-  
-  // Smooth follower animation
-  function animateFollower() {
-    const dx = mouseX - followerX;
-    const dy = mouseY - followerY;
-    
-    followerX += dx * 0.1;
-    followerY += dy * 0.1;
-    
-    cursorFollower.style.left = followerX + 'px';
-    cursorFollower.style.top = followerY + 'px';
-    
-    requestAnimationFrame(animateFollower);
-  }
-  animateFollower();
-  
-  // Cursor effect on hover
-  const interactiveElements = document.querySelectorAll('a, button, .skill-card, .profile-image, .badge');
-  interactiveElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
-      cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.5)';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-      cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
-    });
-  });
-}
-
 // Scroll to top button
 function initScrollToTop() {
   const scrollTopBtn = document.getElementById('scrollTop');
@@ -176,7 +129,6 @@ function typingEffect(element, text, speed = 100, delay = 500) {
 
 // Initialize common features
 function initCommonFeatures() {
-  initCustomCursor();
   initScrollToTop();
   initProfileImageInteraction();
   createFloatingParticles();
