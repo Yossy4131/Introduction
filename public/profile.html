@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>プロフィール - 本名版</title>
+    <meta name="description" content="プロフィールページ（本名版）">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/profile.css">
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+        background: #0f0f0f;
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #fff;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Custom cursor */
+      .cursor {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(102, 126, 234, 0.8);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.15s ease;
+        transform: translate(-50%, -50%);
+      }
+
+      .cursor-follower {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition: all 0.4s ease;
+        transform: translate(-50%, -50%);
+      }
+
+      /* Animated background gradient */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(252, 82, 151, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 40% 20%, rgba(88, 166, 255, 0.3) 0%, transparent 50%);
+        animation: gradientShift 15s ease infinite;
+        z-index: 0;
+      }
+
+      @keyframes gradientShift {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.1) rotate(5deg);
+        }
+      }
+
+      .main-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Section animations */
+      .section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-bottom: 40px;
+      }
+
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Glassmorphism container */
+      .container {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+        border-radius: 30px;
+        box-shadow: 
+          0 8px 32px 0 rgba(0, 0, 0, 0.37),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        padding: 60px 50px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .container:hover {
+        box-shadow: 
+          0 12px 48px 0 rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+      }
+
+      /* Profile image with glow effect */
+      .profile-image {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0 auto 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 60px;
+        position: relative;
+        transition: transform 0.3s ease;
+        box-shadow: 
+          0 0 60px rgba(102, 126, 234, 0.4),
+          0 0 100px rgba(118, 75, 162, 0.2);
+        cursor: pointer;
+      }
+
+      .profile-image:hover {
+        transform: scale(1.05) rotate(5deg);
+      }
+
+      .profile-image::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+        animation: rotate 4s linear infinite;
+        z-index: -1;
+        opacity: 0.7;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(102, 126, 234, 0.3);
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.5);
+        transition: all 0.3s ease;
+        cursor: default;
+      }
+
+      .badge:hover {
+        background: rgba(102, 126, 234, 0.5);
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 35px;
+        font-weight: 400;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .bio {
+        line-height: 1.9;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 35px;
+        font-size: 15px;
+        font-weight: 300;
+      }
+
+      /* Info section */
+      .info-section {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 35px;
+        text-align: left;
+        transition: all 0.3s ease;
+      }
+
+      .info-section:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .info-item:hover {
+        padding-left: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+      }
+
+      .info-item:last-child {
+        border-bottom: none;
+      }
+
+      .info-label {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+        min-width: 100px;
+        flex-shrink: 0;
+      }
+
+      .info-value {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+      }
+
+      /* Skills section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .skill-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .skill-card:hover {
+        background: rgba(102, 126, 234, 0.1);
+        border-color: rgba(102, 126, 234, 0.3);
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      }
+
+      .skill-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .skill-card:hover .skill-icon {
+        transform: scale(1.2) rotateY(360deg);
+      }
+
+      .skill-name {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      .skill-level {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Progress bar */
+      .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+        transition: width 1.5s ease;
+        width: 0;
+      }
+
+      /* Timeline */
+      .timeline {
+        position: relative;
+        padding: 20px 0;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 70px;
+        padding-bottom: 30px;
+        transition: all 0.3s ease;
+      }
+
+      .timeline-item:hover {
+        transform: translateX(5px);
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: 22px;
+        top: 0;
+        width: 18px;
+        height: 18px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: 3px solid #0f0f0f;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-item:hover .timeline-dot {
+        transform: scale(1.3);
+        box-shadow: 0 0 30px rgba(102, 126, 234, 0.8);
+      }
+
+      .timeline-date {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .timeline-title {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .timeline-description {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      /* Section headers */
+      .section-header {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-header i {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Modern link grid */
+      .links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .link-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        color: white;
+        text-decoration: none;
+        padding: 16px 20px;
+        border-radius: 16px;
+        font-weight: 500;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .link-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: left 0.5s;
+      }
+
+      .link-button:hover::before {
+        left: 100%;
+      }
+
+      .link-button:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .link-button:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .link-button i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .link-button:hover i {
+        transform: scale(1.15);
+      }
+
+      /* Specific button colors */
+      .link-button.github:hover {
+        background: rgba(88, 166, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(88, 166, 255, 0.3);
+      }
+
+      .link-button.linkedin:hover {
+        background: rgba(0, 119, 181, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 119, 181, 0.3);
+      }
+
+      .link-button.email:hover {
+        background: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      }
+
+      .link-button.phone:hover {
+        background: rgba(52, 211, 153, 0.2);
+        box-shadow: 0 10px 30px rgba(52, 211, 153, 0.3);
+      }
+
+      /* Full-width button */
+      .link-button.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .back-link {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .back-link a {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .back-link a:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 50px 35px;
+        }
+
+        h1 {
+          font-size: 30px;
+        }
+
+        .profile-image {
+          width: 120px;
+          height: 120px;
+          font-size: 50px;
+        }
+
+        .links {
+          grid-template-columns: 1fr;
+        }
+
+        .link-button.full-width {
+          grid-column: 1;
+        }
+
+        .info-label {
+          width: 80px;
+          font-size: 12px;
+        }
+
+        .info-value {
+          font-size: 13px;
+        }
+      }
+
+      /* Floating particles */
+      .particle {
+        position: fixed;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: float-particle 15s infinite;
+        z-index: 0;
+      }
+
+      @keyframes float-particle {
+        0%, 100% {
+          transform: translateY(0) translateX(0) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(-50vh) translateX(25px) scale(1.5);
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(50px) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Scroll to top button */
+      .scroll-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: rgba(102, 126, 234, 0.3);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(102, 126, 234, 0.5);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .scroll-top:hover {
+        background: rgba(102, 126, 234, 0.6);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+      }
+
+      @media (max-width: 600px) {
+        .cursor,
+        .cursor-follower {
+          display: none;
+        }
+
+        .main-content {
+          padding: 20px 10px;
+        }
+
+        .container {
+          padding: 40px 30px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        .profile-image {
+          width: 100px;
+          height: 100px;
+          font-size: 45px;
+        }
+
+        .section-header {
+          font-size: 20px;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          gap: 10px;
+        }
+
+        .timeline::before {
+          left: 20px;
+        }
+
+        .timeline-item {
+          padding-left: 50px;
+        }
+
+        .timeline-dot {
+          left: 12px;
+        }
+
+        .scroll-top {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+        }
+
+        .info-label {
+          min-width: 80px;
+          font-size: 12px;
+        }
+
+        .info-value {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Floating particles for effect -->
+    <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s; animation-duration: 12s;"></div>
+    <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 2s; animation-duration: 15s;"></div>
+    <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 4s; animation-duration: 13s;"></div>
+    <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 1s; animation-duration: 14s;"></div>
+    <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 3s; animation-duration: 16s;"></div>
+    <div class="particle" style="width: 5px; height: 5px; left: 15%; animation-delay: 5s; animation-duration: 17s;"></div>
+    <div class="particle" style="width: 4px; height: 4px; left: 65%; animation-delay: 3.5s; animation-duration: 11s;"></div>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" id="scrollTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="main-content">
+      <!-- Profile Section -->
+      <div class="container section">
+        <div class="badge">
+          <i class="fas fa-lock"></i> プライベートプロフィール
+        </div>
+
+        <div class="profile-image">
+          👤
+        </div>
+
+        <h1>山田 太郎</h1>
+        
+        <p class="subtitle">Web Developer / Designer</p>
+
+        <div class="bio">
+          <p>
+            こんにちは、山田太郎です。<br>
+            Web開発とデザインを専門としています。<br>
+            より詳しい情報はこちらをご覧ください。
+          </p>
+        </div>
+      </div>
+
+      <!-- Basic Info Section -->
+      <div class="container section">
+        <div class="section-header">
+          <i class="fas fa-user"></i>
+          基本情報
+        </div>
+        <div class="info-section">
+          <div class="info-item">
+            <span class="info-label">生年月日</span>
+            <span class="info-value">1990年1月1日</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">所属</span>
+            <span class="info-value">○○株式会社</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">学歴</span>
+            <span class="info-value">○○大学 ○○学部卒業</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">資格</span>
+            <span class="info-value">応用情報技術者試験、TOEIC 800点</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">趣味</span>
+            <span class="info-value">プログラミング、デザイン、写真撮影</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="container section">
+        <div class="section-header">
+          <i class="fas fa-code"></i>
+          スキル
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card" data-skill="95">
+            <div class="skill-icon">💻</div>
+            <div class="skill-name">HTML/CSS</div>
+            <div class="skill-level">Expert</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="95"></div>
+            </div>
+          </div>
+          <div class="skill-card" data-skill="90">
+            <div class="skill-icon">⚛️</div>
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-level">Advanced</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="90"></div>
+            </div>
+          </div>
+          <div class="skill-card" data-skill="85">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">UI/UX Design</div>
+            <div class="skill-level">Advanced</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="85"></div>
+            </div>
+          </div>
+          <div class="skill-card" data-skill="80">
+            <div class="skill-icon">🐍</div>
+            <div class="skill-name">Python</div>
+            <div class="skill-level">Intermediate</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="80"></div>
+            </div>
+          </div>
+          <div class="skill-card" data-skill="75">
+            <div class="skill-icon">📱</div>
+            <div class="skill-name">React</div>
+            <div class="skill-level">Intermediate</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="75"></div>
+            </div>
+          </div>
+          <div class="skill-card" data-skill="70">
+            <div class="skill-icon">🗄️</div>
+            <div class="skill-name">SQL</div>
+            <div class="skill-level">Intermediate</div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-percent="70"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline Section -->
+      <div class="container section">
+        <div class="section-header">
+          <i class="fas fa-history"></i>
+          経歴
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023年4月 - 現在</div>
+            <div class="timeline-title">○○株式会社 - Webエンジニア</div>
+            <div class="timeline-description">
+              フロントエンド開発を担当。React/Next.jsを使用した大規模Webアプリケーションの設計・開発を行っています。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2020年4月 - 2023年3月</div>
+            <div class="timeline-title">△△株式会社 - ジュニアエンジニア</div>
+            <div class="timeline-description">
+              HTML/CSS/JavaScriptを使用したWebサイト制作、WordPressでのコーポレートサイト構築を担当。
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2016年4月 - 2020年3月</div>
+            <div class="timeline-title">○○大学 情報工学部</div>
+            <div class="timeline-description">
+              コンピュータサイエンスを専攻。アルゴリズム、データ構造、ネットワークなどを学習。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="container section">
+        <div class="section-header">
+          <i class="fas fa-envelope"></i>
+          連絡先
+        </div>
+        <div class="links">
+          <a href="https://github.com/your-username" class="link-button github" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github"></i>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/your-username" class="link-button linkedin" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+          </a>
+          <a href="mailto:your-real-email@example.com" class="link-button email" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-envelope"></i>
+            Email
+          </a>
+          <a href="tel:+81-90-1234-5678" class="link-button phone">
+            <i class="fas fa-phone"></i>
+            電話
+          </a>
+          <a href="https://your-portfolio.com" class="link-button full-width" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-briefcase"></i>
+            ポートフォリオサイト
+          </a>
+        </div>
+
+        <div class="back-link">
+          <a href="index.html">
+            <i class="fas fa-arrow-left" style="margin-right: 5px;"></i>公開版に戻る
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Custom cursor
+      const cursor = document.querySelector('.cursor');
+      const cursorFollower = document.querySelector('.cursor-follower');
+      
+      let mouseX = 0, mouseY = 0;
+      let followerX = 0, followerY = 0;
+      
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      });
+      
+      // Smooth follower animation
+      function animateFollower() {
+        const dx = mouseX - followerX;
+        const dy = mouseY - followerY;
+        
+        followerX += dx * 0.1;
+        followerY += dy * 0.1;
+        
+        cursorFollower.style.left = followerX + 'px';
+        cursorFollower.style.top = followerY + 'px';
+        
+        requestAnimationFrame(animateFollower);
+      }
+      animateFollower();
+      
+      // Cursor effect on hover
+      const interactiveElements = document.querySelectorAll('a, button, .skill-card, .profile-image, .badge');
+      interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+          cursorFollower.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorFollower.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+      });
+
+      // Scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            
+            // Animate progress bars when visible
+            const progressBars = entry.target.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+              const percent = bar.getAttribute('data-percent');
+              setTimeout(() => {
+                bar.style.width = percent + '%';
+              }, 200);
+            });
+          }
+        });
+      }, observerOptions);
+
+      // Observe all sections
+      document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+      });
+
+      // Scroll to top button
+      const scrollTopBtn = document.getElementById('scrollTop');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+        
+        // Parallax effect on scroll
+        const scrolled = window.pageYOffset;
+        const particles = document.querySelectorAll('.particle');
+        particles.forEach((particle, index) => {
+          const speed = 0.5 + (index * 0.1);
+          particle.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+      });
+      
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Profile image rotation
+      const profileImage = document.querySelector('.profile-image');
+      let rotation = 0;
+      
+      profileImage.addEventListener('click', () => {
+        rotation += 360;
+        profileImage.style.transition = 'transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        profileImage.style.transform = `rotate(${rotation}deg)`;
+      });
+
+      // Skill cards click effect
+      const skillCards = document.querySelectorAll('.skill-card');
+      skillCards.forEach(card => {
+        card.addEventListener('click', function() {
+          this.style.animation = 'none';
+          setTimeout(() => {
+            this.style.animation = '';
+          }, 10);
+          
+          // Add pulse effect
+          const icon = this.querySelector('.skill-icon');
+          icon.style.animation = 'pulse 0.5s ease';
+          setTimeout(() => {
+            icon.style.animation = '';
+          }, 500);
+        });
+      });
+
+      // Add pulse animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.3); }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Timeline items reveal on scroll
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      timelineItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-30px)';
+        item.style.transition = `all 0.6s ease ${index * 0.2}s`;
+      });
+
+      const timelineObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const items = entry.target.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+              item.style.opacity = '1';
+              item.style.transform = 'translateX(0)';
+            });
+          }
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.timeline').forEach(timeline => {
+        timelineObserver.observe(timeline);
+      });
+
+      // Add typing effect to name
+      const nameElement = document.querySelector('h1');
+      const originalText = nameElement.textContent;
+      nameElement.textContent = '';
+      let charIndex = 0;
+
+      function typeWriter() {
+        if (charIndex < originalText.length) {
+          nameElement.textContent += originalText.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeWriter, 100);
+        }
+      }
+
+      // Start typing after a short delay
+      setTimeout(typeWriter, 500);
+
+      // Add gradient animation to section headers
+      const sectionHeaders = document.querySelectorAll('.section-header');
+      sectionHeaders.forEach(header => {
+        header.addEventListener('mouseenter', function() {
+          this.style.transform = 'scale(1.05)';
+          this.style.transition = 'transform 0.3s ease';
+        });
+        header.addEventListener('mouseleave', function() {
+          this.style.transform = 'scale(1)';
+        });
+      });
+
+      // Create floating particles dynamically
+      function createParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.width = Math.random() * 4 + 2 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = Math.random() * 5 + 10 + 's';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(particle);
+        
+        // Remove after animation
+        setTimeout(() => {
+          particle.remove();
+        }, 20000);
+      }
+
+      // Add new particles periodically
+      setInterval(createParticle, 3000);
+
+      // Badge interaction
+      const badge = document.querySelector('.badge');
+      badge.addEventListener('click', () => {
+        badge.style.animation = 'pulse 0.5s ease';
+        setTimeout(() => {
+          badge.style.animation = '';
+        }, 500);
+      });
+
+      // Add ripple effect to buttons
+      const linkButtons = document.querySelectorAll('.link-button');
+      linkButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          const ripple = document.createElement('span');
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const x = e.clientX - rect.left - size / 2;
+          const y = e.clientY - rect.top - size / 2;
+          
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = x + 'px';
+          ripple.style.top = y + 'px';
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+          ripple.style.transform = 'scale(0)';
+          ripple.style.animation = 'ripple 0.6s ease-out';
+          
+          this.appendChild(ripple);
+          
+          setTimeout(() => ripple.remove(), 600);
+        });
+      });
+
+      // Add ripple animation
+      const rippleStyle = document.createElement('style');
+      rippleStyle.textContent = `
+        @keyframes ripple {
+          to {
+            transform: scale(2);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(rippleStyle);
+
+      console.log('🎨 プロフィールページが読み込まれました！');
+    </script>
