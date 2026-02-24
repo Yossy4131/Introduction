@@ -8,7 +8,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Initialize gallery features
   initPhotoGallery();
+  initBackButton();
 });
+
+// 戻るボタンの初期化
+function initBackButton() {
+  const backButton = document.querySelector('.back-button');
+  if (backButton) {
+    backButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.back();
+    });
+  }
+}
 
 // フォトギャラリーの初期化
 function initPhotoGallery() {
@@ -22,6 +34,7 @@ function initPhotoGallery() {
 
   let currentIndex = 0;
   const totalPhotos = photoItems.length;
+  let isTransitioning = false;
 
   // 写真クリックでモーダルを開く
   photoItems.forEach((item, index) => {
@@ -46,14 +59,27 @@ function initPhotoGallery() {
     }
 
     updateCounter();
-    modal.classList.add('active');
+    
+    // スムーズなフェードイン
+    modal.style.display = 'flex';
+    requestAnimationFrame(() => {
+      modal.classList.add('active');
+      modalImage.classList.add('image-visible');
+    });
+    
     document.body.style.overflow = 'hidden';
   }
 
   // モーダルを閉じる
   function closeModal() {
+    // スムーズなフェードアウト
+    modalImage.classList.remove('image-visible');
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    
+    setTimeout(() => {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    }, 300);
   }
 
   // カウンターを更新
@@ -63,24 +89,48 @@ function initPhotoGallery() {
 
   // 次の写真
   function nextPhoto() {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    
     currentIndex = (currentIndex + 1) % totalPhotos;
-    const img = photoItems[currentIndex].querySelector('img');
-    if (img) {
-      modalImage.src = img.src;
-      modalImage.alt = img.alt || 'Car Photo';
-      updateCounter();
-    }
+    transitionImage('next');
   }
 
   // 前の写真
   function prevPhoto() {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    
     currentIndex = (currentIndex - 1 + totalPhotos) % totalPhotos;
+    transitionImage('prev');
+  }
+
+  // 画像のトランジション
+  function transitionImage(direction) {
     const img = photoItems[currentIndex].querySelector('img');
-    if (img) {
+    if (!img) {
+      isTransitioning = false;
+      return;
+    }
+
+    // フェードアウト
+    modalImage.classList.remove('image-visible');
+    
+    setTimeout(() => {
+      // 画像を更新
       modalImage.src = img.src;
       modalImage.alt = img.alt || 'Car Photo';
       updateCounter();
-    }
+      
+      // フェードイン
+      requestAnimationFrame(() => {
+        modalImage.classList.add('image-visible');
+      });
+      
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 300);
+    }, 200);
   }
 
   // イベントリスナー
@@ -118,19 +168,23 @@ function initPhotoGallery() {
 
   modal.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
-  });
+  }, { passive: true });
 
   modal.addEventListener('touchend', (e) => {
     touchEndX = e.changedTouches[0].screenX;
     handleSwipe();
-  });
+  }, { passive: true });
 
   function handleSwipe() {
-    if (touchEndX < touchStartX - 50) {
+    const swipeThreshold = 50;
+    const diff = touchEndX - touchStartX;
+    
+    if (Math.abs(diff) < swipeThreshold) return;
+    
+    if (diff < 0) {
       // 左スワイプ - 次の写真
       nextPhoto();
-    }
-    if (touchEndX > touchStartX + 50) {
+    } else {
       // 右スワイプ - 前の写真
       prevPhoto();
     }

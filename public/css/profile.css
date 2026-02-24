@@ -80,7 +80,7 @@ body {
 /* Skills section */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 15px;
   margin-top: 20px;
 }
@@ -106,6 +106,10 @@ body {
   font-size: 32px;
   margin-bottom: 10px;
   transition: transform 0.3s ease;
+}
+
+.skill-icon i {
+  color: #0288d1;
 }
 
 .skill-card:hover .skill-icon {
@@ -238,7 +242,7 @@ body {
   }
 
   .skills-grid {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
@@ -262,4 +266,38 @@ body {
   .info-value {
     font-size: 13px;
   }
+}
+
+/* Gallery link */
+.gallery-link {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.gallery-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, rgba(0, 184, 212, 0.1), rgba(2, 136, 209, 0.1));
+  border: 2px solid rgba(0, 184, 212, 0.3);
+  border-radius: 50px;
+  text-decoration: none;
+  color: #0288d1;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 184, 212, 0.1);
+}
+
+.gallery-button:hover {
+  background: linear-gradient(135deg, rgba(0, 184, 212, 0.2), rgba(2, 136, 209, 0.2));
+  border-color: rgba(0, 184, 212, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 184, 212, 0.2);
+}
+
+.gallery-button i {
+  font-size: 20px;
 }

@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M268461XW6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-M268461XW6');
+    </script>
+    
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>プロフィール - 本名版</title>
-    <meta name="description" content="プロフィールページ（本名版）">
+    <title>プロフィール</title>
+    <meta name="description" content="プロフィールページ">
     <meta name="robots" content="noindex, nofollow">
     
     <!-- Font Awesome for icons -->
@@ -25,7 +35,7 @@
     <div class="particle" style="width: 4px; height: 4px; left: 65%; animation-delay: 3.5s; animation-duration: 11s;"></div>
 
     <!-- Scroll to top button -->
-    <div class="scroll-top" id="scrollTop">
+    <div class="scroll-to-top" id="scrollTop">
       <i class="fas fa-arrow-up"></i>
     </div>
 
@@ -33,18 +43,16 @@
       <!-- Profile Section -->
       <div class="container section">
         <div class="profile-image">
-          👤
+          <img src="img/DSC_02281.JPG" alt="Profile Icon">
         </div>
 
-        <h1>山田 太郎</h1>
+        <h1>吉田 耀一</h1>
         
-        <p class="subtitle">Web Developer / Designer</p>
+        <p class="subtitle">System Engineer</p>
 
         <div class="bio">
           <p>
-            こんにちは、山田太郎です。<br>
-            Web開発とデザインを専門としています。<br>
-            より詳しい情報はこちらをご覧ください。
+            
           </p>
         </div>
       </div>
@@ -58,23 +66,24 @@
         <div class="info-section">
           <div class="info-item">
             <span class="info-label">生年月日</span>
-            <span class="info-value">1990年1月1日</span>
+            <span class="info-value">2002年10月31日</span>
           </div>
           <div class="info-item">
             <span class="info-label">所属</span>
-            <span class="info-value">○○株式会社</span>
+            <span class="info-value">株式会社プロトソリューション<br>
+            <span>ITソリューション3部</span>
           </div>
           <div class="info-item">
             <span class="info-label">学歴</span>
-            <span class="info-value">○○大学 ○○学部卒業</span>
+            <span class="info-value">東京デザインテクノロジーセンター専門学校<br>スーパーAIクリエイター専攻 卒業</span>
           </div>
           <div class="info-item">
             <span class="info-label">資格</span>
-            <span class="info-value">応用情報技術者試験、TOEIC 800点</span>
+            <span class="info-value">MOS Excel 2016<br>実用英語技能検定2級</span>
           </div>
           <div class="info-item">
             <span class="info-label">趣味</span>
-            <span class="info-value">プログラミング、デザイン、写真撮影</span>
+            <span class="info-value">プログラミング、デザイン、写真撮影、車 etc</span>
           </div>
         </div>
       </div>
@@ -87,52 +96,28 @@
         </div>
         <div class="skills-grid">
           <div class="skill-card" data-skill="95">
-            <div class="skill-icon">💻</div>
+            <div class="skill-icon"><i class="fab fa-html5"></i></div>
             <div class="skill-name">HTML/CSS</div>
-            <div class="skill-level">Expert</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="95"></div>
-            </div>
           </div>
           <div class="skill-card" data-skill="90">
-            <div class="skill-icon">⚛️</div>
+            <div class="skill-icon"><i class="fab fa-js-square"></i></div>
             <div class="skill-name">JavaScript</div>
-            <div class="skill-level">Advanced</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="90"></div>
-            </div>
           </div>
           <div class="skill-card" data-skill="85">
-            <div class="skill-icon">🎨</div>
+            <div class="skill-icon"><i class="fas fa-palette"></i></div>
             <div class="skill-name">UI/UX Design</div>
-            <div class="skill-level">Advanced</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="85"></div>
-            </div>
           </div>
           <div class="skill-card" data-skill="80">
-            <div class="skill-icon">🐍</div>
+            <div class="skill-icon"><i class="fab fa-python"></i></div>
             <div class="skill-name">Python</div>
-            <div class="skill-level">Intermediate</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="80"></div>
-            </div>
           </div>
           <div class="skill-card" data-skill="75">
-            <div class="skill-icon">📱</div>
-            <div class="skill-name">React</div>
-            <div class="skill-level">Intermediate</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="75"></div>
-            </div>
+            <div class="skill-icon"><i class="fas fa-rocket"></i></div>
+            <div class="skill-name">Dart</div>
           </div>
           <div class="skill-card" data-skill="70">
-            <div class="skill-icon">🗄️</div>
+            <div class="skill-icon"><i class="fas fa-database"></i></div>
             <div class="skill-name">SQL</div>
-            <div class="skill-level">Intermediate</div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-percent="70"></div>
-            </div>
           </div>
         </div>
       </div>
@@ -146,24 +131,16 @@
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-dot"></div>
-            <div class="timeline-date">2023年4月 - 現在</div>
-            <div class="timeline-title">○○株式会社 - Webエンジニア</div>
+            <div class="timeline-date">2025年4月 - 現在</div>
+            <div class="timeline-title">株式会社プロトソリューション - Webエンジニア</div>
             <div class="timeline-description">
-              フロントエンド開発を担当。React/Next.jsを使用した大規模Webアプリケーションの設計・開発を行っています。
+              フロントエンド開発を担当。HTML/CSS/JS/PHPを使用した「グーネット」の保守運用業務を行っています。
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-dot"></div>
-            <div class="timeline-date">2020年4月 - 2023年3月</div>
-            <div class="timeline-title">△△株式会社 - ジュニアエンジニア</div>
-            <div class="timeline-description">
-              HTML/CSS/JavaScriptを使用したWebサイト制作、WordPressでのコーポレートサイト構築を担当。
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-date">2016年4月 - 2020年3月</div>
-            <div class="timeline-title">○○大学 情報工学部</div>
+            <div class="timeline-date">2021年4月 - 2025年3月</div>
+            <div class="timeline-title">東京デザインテクノロジーセンター専門学校 - スーパーAIクリエイター専攻</div>
             <div class="timeline-description">
               コンピュータサイエンスを専攻。アルゴリズム、データ構造、ネットワークなどを学習。
             </div>
@@ -178,27 +155,31 @@
           連絡先
         </div>
         <div class="links">
-          <a href="https://github.com/your-username" class="link-button github" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/Yossy4131" class="link-button github" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github"></i>
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/your-username" class="link-button linkedin" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-linkedin"></i>
-            LinkedIn
+          <a href="https://www.instagram.com/yoichi4131?igsh=MXY4aGc5Zm5lOTFmMg==" class="link-button instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+            Instagram
           </a>
-          <a href="mailto:your-real-email@example.com" class="link-button email" target="_blank" rel="noopener noreferrer">
+          <a href="mailto:y.yoshida1031@gmail.com" class="link-button email" target="_blank" rel="noopener noreferrer">
             <i class="fas fa-envelope"></i>
             Email
           </a>
-          <a href="tel:+81-90-1234-5678" class="link-button phone">
+          <a href="tel:+81-70-1557-5329" class="link-button phone">
             <i class="fas fa-phone"></i>
             電話
           </a>
-          <a href="https://your-portfolio.com" class="link-button full-width" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-briefcase"></i>
-            ポートフォリオサイト
-          </a>
         </div>
+      </div>
+
+      <!-- 愛車写真集へのリンク -->
+      <div class="gallery-link">
+        <a href="car-gallery.html" class="gallery-button">
+          <i class="fas fa-images"></i>
+          愛車写真集
+        </a>
       </div>
     </div>
 

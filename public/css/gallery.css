@@ -86,7 +86,7 @@ body {
   border-radius: 15px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(10px);
 }
 
@@ -96,11 +96,16 @@ body {
   border-color: rgba(0, 184, 212, 0.4);
 }
 
+.photo-item:active {
+  transform: translateY(-6px) scale(0.98);
+  transition-duration: 0.1s;
+}
+
 .photo-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .photo-item:hover img {
@@ -162,23 +167,14 @@ body {
   top: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.95);
-  animation: fadeIn 0.3s ease;
-}
-
-.modal.active {
-  display: flex;
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 0.3s ease;
   align-items: center;
   justify-content: center;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.modal.active {
+  background: rgba(0, 0, 0, 0.95);
 }
 
 .modal-content {
@@ -188,6 +184,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 10001;
 }
 
 .modal-content img {
@@ -196,6 +193,16 @@ body {
   object-fit: contain;
   border-radius: 10px;
   box-shadow: 0 0 50px rgba(0, 184, 212, 0.3);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-content img.image-visible {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .modal-close {
@@ -205,15 +212,24 @@ body {
   font-size: 50px;
   color: #fff;
   cursor: pointer;
-  z-index: 10001;
-  transition: all 0.3s ease;
+  z-index: 10003;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-weight: 300;
   line-height: 1;
+  opacity: 0;
+  transform: rotate(0deg) scale(0.8);
+  pointer-events: auto;
+}
+
+.modal.active .modal-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  transition-delay: 0.1s;
 }
 
 .modal-close:hover {
   color: #00b8d4;
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.1);
 }
 
 .modal-nav {
@@ -231,14 +247,26 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(10px);
+  opacity: 0;
+  z-index: 10002;
+  pointer-events: auto;
+}
+
+.modal.active .modal-nav {
+  opacity: 1;
+  transition-delay: 0.15s;
 }
 
 .modal-nav:hover {
   background: rgba(0, 184, 212, 0.4);
   border-color: rgba(0, 184, 212, 0.6);
   transform: translateY(-50%) scale(1.1);
+}
+
+.modal-nav:active {
+  transform: translateY(-50%) scale(0.95);
 }
 
 .modal-prev {
@@ -253,7 +281,7 @@ body {
   position: absolute;
   bottom: 30px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(20px);
   background: rgba(0, 184, 212, 0.2);
   border: 1px solid rgba(0, 184, 212, 0.4);
   color: #fff;
@@ -262,29 +290,70 @@ body {
   font-size: 16px;
   font-weight: 500;
   backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10002;
+  pointer-events: none;
+}
+
+.modal.active .modal-counter {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  transition-delay: 0.2s;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+  body {
+    padding: 20px 15px;
+  }
+
+  .gallery-header {
+    margin-bottom: 30px;
+  }
+
   .gallery-header h1 {
-    font-size: 32px;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .car-info {
+    font-size: 16px;
   }
 
   .back-link {
     position: static;
     margin-bottom: 20px;
     display: inline-flex;
+    font-size: 13px;
+    padding: 8px 16px;
   }
 
   .photo-grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .photo-item {
+    border-radius: 12px;
+  }
+
+  /* Modal adjustments for tablets */
+  .modal-content {
+    max-width: 95%;
+    max-height: 85%;
+  }
+
+  .modal-content img {
+    max-height: 80vh;
+    border-radius: 8px;
   }
 
   .modal-nav {
-    width: 50px;
-    height: 50px;
-    font-size: 24px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
   }
 
   .modal-prev {
@@ -296,22 +365,139 @@ body {
   }
 
   .modal-close {
-    top: 20px;
-    right: 20px;
-    font-size: 40px;
+    top: 15px;
+    right: 15px;
+    font-size: 35px;
+  }
+
+  .modal-counter {
+    bottom: 20px;
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+
+  .upload-info {
+    padding: 20px;
+    font-size: 13px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   body {
-    padding: 20px 15px;
+    padding: 15px 10px;
+  }
+
+  .gallery-header {
+    margin-bottom: 25px;
+  }
+
+  .gallery-header h1 {
+    font-size: 24px;
+  }
+
+  .car-info {
+    font-size: 14px;
+  }
+
+  .back-link {
+    font-size: 12px;
+    padding: 7px 14px;
+    gap: 6px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .photo-item {
+    border-radius: 10px;
+  }
+
+  /* Modal adjustments for mobile */
+  .modal-content {
+    max-width: 100%;
+    max-height: 90%;
+    padding: 0 10px;
+  }
+
+  .modal-content img {
+    max-height: 75vh;
+    border-radius: 6px;
+  }
+
+  .modal-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    border-width: 1px;
+  }
+
+  .modal-prev {
+    left: 5px;
+  }
+
+  .modal-next {
+    right: 5px;
+  }
+
+  .modal-close {
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .modal-close:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: rotate(90deg) scale(1);
+  }
+
+  .modal.active .modal-close {
+    transform: rotate(0deg) scale(1);
+  }
+
+  .modal-counter {
+    bottom: 15px;
+    padding: 6px 15px;
+    font-size: 13px;
+  }
+
+  .upload-info {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .upload-info i {
+    font-size: 20px;
+  }
+
+  .upload-info p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .gallery-header h1 {
+    font-size: 22px;
   }
 
   .photo-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .upload-info {
-    flex-direction: column;
+  .photo-item {
+    aspect-ratio: 16 / 9;
   }
 }

@@ -228,6 +228,21 @@ h1 {
   box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
 }
 
+.link-button.github:hover {
+  background: rgba(36, 41, 47, 0.2);
+  box-shadow: 0 10px 30px rgba(36, 41, 47, 0.3);
+}
+
+.link-button.linkedin:hover {
+  background: rgba(10, 102, 194, 0.2);
+  box-shadow: 0 10px 30px rgba(10, 102, 194, 0.3);
+}
+
+.link-button.instagram:hover {
+  background: rgba(225, 48, 108, 0.2);
+  box-shadow: 0 10px 30px rgba(225, 48, 108, 0.3);
+}
+
 .link-button.email:hover {
   background: rgba(0, 184, 212, 0.2);
   box-shadow: 0 10px 30px rgba(0, 184, 212, 0.3);
@@ -273,6 +288,7 @@ h1 {
 }
 
 /* Scroll to top button */
+.scroll-to-top,
 .scroll-top {
   position: fixed;
   bottom: 30px;
@@ -295,11 +311,13 @@ h1 {
   z-index: 100;
 }
 
+.scroll-to-top.visible,
 .scroll-top.visible {
   opacity: 1;
   pointer-events: all;
 }
 
+.scroll-to-top:hover,
 .scroll-top:hover {
   background: rgba(0, 184, 212, 0.6);
   transform: translateY(-5px);
@@ -330,6 +348,7 @@ h1 {
     grid-column: 1;
   }
 
+  .scroll-to-top,
   .scroll-top {
     bottom: 20px;
     right: 20px;
