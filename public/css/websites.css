@@ -1,0 +1,248 @@
+/* ===== Main Content ===== */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ===== Header Section ===== */
+.header-section {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0288d1;
+  border: 2px solid #0288d1;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(2, 136, 209, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button:hover {
+  background: #0288d1;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 136, 209, 0.4);
+}
+
+.back-button i {
+  font-size: 18px;
+}
+
+.page-title {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  color: #0288d1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-subtitle {
+  font-size: 1.1em;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* ===== Websites Grid ===== */
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+/* ===== Website Card ===== */
+.website-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(2, 136, 209, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.website-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border-color: rgba(2, 136, 209, 0.3);
+}
+
+/* ===== Website Image/Icon ===== */
+.website-image {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, #00b8d4 0%, #0288d1 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4em;
+  color: white;
+  box-shadow: 0 4px 15px rgba(2, 136, 209, 0.3);
+}
+
+/* ===== Website Content ===== */
+.website-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.website-title {
+  font-size: 1.6em;
+  color: #0288d1;
+  margin: 0;
+  font-weight: 700;
+}
+
+.website-description {
+  color: #555;
+  line-height: 1.6;
+  font-size: 0.95em;
+  margin: 0;
+}
+
+/* ===== Technology Tags ===== */
+.website-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.tech-tag {
+  background: linear-gradient(135deg, #00b8d4 0%, #0288d1 100%);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(2, 136, 209, 0.3);
+}
+
+/* ===== Website Links ===== */
+.website-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.website-link-button {
+  flex: 1;
+  min-width: 120px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0288d1;
+  border: 2px solid #0288d1;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(2, 136, 209, 0.2);
+}
+
+.website-link-button:hover {
+  background: #0288d1;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(2, 136, 209, 0.4);
+}
+
+.website-link-button.github {
+  border-color: #333;
+  color: #333;
+}
+
+.website-link-button.github:hover {
+  background: #333;
+  color: white;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px 15px;
+  }
+
+  .header-section {
+    margin-bottom: 30px;
+  }
+
+  .back-button {
+    position: static;
+    margin: 0 auto 20px;
+    display: inline-flex;
+  }
+
+  .page-title {
+    font-size: 2em;
+  }
+
+  .page-subtitle {
+    font-size: 1em;
+  }
+
+  .websites-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .website-card {
+    padding: 20px;
+  }
+
+  .website-image {
+    height: 120px;
+    font-size: 3em;
+  }
+
+  .website-title {
+    font-size: 1.4em;
+  }
+
+  .website-links {
+    flex-direction: column;
+  }
+
+  .website-link-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.8em;
+  }
+
+  .website-card {
+    padding: 15px;
+  }
+
+  .website-image {
+    height: 100px;
+    font-size: 2.5em;
+  }
+}
