@@ -242,8 +242,18 @@ body {
   }
 
   .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+
+  .skill-card {
+    padding: 15px 10px;
+  }
+
+  .skill-name {
+    font-size: 12px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   .timeline::before {

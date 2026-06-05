@@ -59,7 +59,7 @@
 /* ===== Websites Grid ===== */
 .websites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
   gap: 30px;
   margin-top: 40px;
 }
@@ -110,6 +110,8 @@
   color: #0288d1;
   margin: 0;
   font-weight: 700;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .website-description {
@@ -117,6 +119,8 @@
   line-height: 1.6;
   font-size: 0.95em;
   margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 /* ===== Technology Tags ===== */
@@ -135,6 +139,7 @@
   font-size: 0.85em;
   font-weight: 600;
   box-shadow: 0 2px 8px rgba(2, 136, 209, 0.3);
+  white-space: nowrap;
 }
 
 /* ===== Website Links ===== */

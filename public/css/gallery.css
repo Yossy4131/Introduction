@@ -73,7 +73,7 @@ body {
 /* Photo Grid */
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 25px;
   margin-bottom: 50px;
 }
@@ -330,7 +330,7 @@ body {
   }
 
   .photo-grid {
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
     gap: 12px;
     margin-bottom: 30px;
   }
