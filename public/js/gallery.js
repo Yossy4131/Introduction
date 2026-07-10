@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
   createFloatingParticles();
 
   // Initialize gallery features
+  renderPhotoGrid();
   initPhotoGallery();
   initBackButton();
 });
@@ -20,6 +21,21 @@ function initBackButton() {
       history.back();
     });
   }
+}
+
+// js/car-photos-data.js の CAR_PHOTOS リストから写真グリッドを生成
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  if (!grid || typeof CAR_PHOTOS === 'undefined') return;
+
+  grid.innerHTML = CAR_PHOTOS.map((filename, index) => {
+    const number = index + 1;
+    return `
+      <div class="photo-item" data-index="${index}" role="button" tabindex="0" aria-label="ホンダ CR-Z 写真 ${number} を拡大表示">
+        <img src="img/car/${filename}" alt="ホンダ CR-Z 写真 ${number}" loading="lazy" decoding="async">
+      </div>
+    `;
+  }).join('');
 }
 
 // フォトギャラリーの初期化
