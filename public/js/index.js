@@ -52,36 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1200);
   }
   
-  // Private link hover effect
-  const privateLink = document.querySelector('.private-link a');
-  if (privateLink) {
-    privateLink.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateX(5px)';
-      this.style.transition = 'all 0.3s ease';
-    });
-    privateLink.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateX(0)';
-    });
-  }
-  
-  // Add hover sound effect (optional - can be enabled with actual sound file)
+  // Subtle letter-spacing effect on link hover
   links.forEach(link => {
     link.addEventListener('mouseenter', () => {
-      // Could add sound here if needed
       link.style.letterSpacing = '0.5px';
     });
     link.addEventListener('mouseleave', () => {
       link.style.letterSpacing = '0px';
     });
   });
-  
-  // Track time on page
-  let timeOnPage = 0;
-  setInterval(() => {
-    timeOnPage++;
-    // Could send analytics here
-  }, 1000);
-  
+
   // Easter egg: Triple click on profile image
   let clickCount = 0;
   let clickTimer = null;
@@ -97,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clickTimer = setTimeout(() => {
         if (clickCount === 3) {
           // Easter egg effect
-          const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+          const colors = ['#00b8d4', '#0288d1', '#4dd0e1', '#26c6da'];
           let colorIndex = 0;
           
           const colorInterval = setInterval(() => {
@@ -106,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (colorIndex > 8) {
               clearInterval(colorInterval);
-              profileImage.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+              profileImage.style.background = 'linear-gradient(135deg, #00b8d4 0%, #0288d1 100%)';
             }
           }, 200);
         }

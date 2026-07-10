@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const icon = document.createElement('span');
       icon.textContent = '→';
       icon.style.marginRight = '10px';
-      icon.style.color = 'rgba(102, 126, 234, 0.8)';
+      icon.style.color = 'rgba(2, 136, 209, 0.8)';
       icon.style.transition = 'all 0.3s ease';
       icon.className = 'info-arrow';
       
@@ -156,46 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
       this.style.transform = 'translateX(0)';
     });
   }
-
-  // Count up animation for timeline dates
-  function animateCountUp(element, target) {
-    let current = 0;
-    const increment = target / 50;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        current = target;
-        clearInterval(timer);
-      }
-      element.textContent = Math.floor(current);
-    }, 20);
-  }
-
-  // Add section number indicators
-  const sections = document.querySelectorAll('.section');
-  sections.forEach((section, index) => {
-    const indicator = document.createElement('div');
-    indicator.style.position = 'absolute';
-    indicator.style.top = '20px';
-    indicator.style.right = '20px';
-    indicator.style.width = '30px';
-    indicator.style.height = '30px';
-    indicator.style.borderRadius = '50%';
-    indicator.style.background = 'rgba(102, 126, 234, 0.2)';
-    indicator.style.display = 'flex';
-    indicator.style.alignItems = 'center';
-    indicator.style.justifyContent = 'center';
-    indicator.style.fontSize = '12px';
-    indicator.style.color = 'rgba(255, 255, 255, 0.6)';
-    indicator.style.fontWeight = 'bold';
-    indicator.textContent = index + 1;
-    
-    const container = section.querySelector('.container');
-    if (container) {
-      container.style.position = 'relative';
-      container.appendChild(indicator);
-    }
-  });
 
   console.log('📋 本名版プロフィールページが読み込まれました！');
 });

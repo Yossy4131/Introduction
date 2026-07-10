@@ -41,6 +41,14 @@ function initPhotoGallery() {
     item.addEventListener('click', () => {
       openModal(index);
     });
+
+    // キーボード操作(Enter/Space)でもモーダルを開く
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(index);
+      }
+    });
   });
 
   // モーダルを開く

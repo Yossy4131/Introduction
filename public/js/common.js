@@ -47,6 +47,8 @@ function initProfileImageInteraction() {
 // Create floating particles dynamically
 function createFloatingParticles() {
   function createParticle() {
+    if (document.hidden) return;
+
     const particle = document.createElement('div');
     particle.className = 'particle';
     particle.style.width = Math.random() * 4 + 2 + 'px';
