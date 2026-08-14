@@ -145,17 +145,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Back link animation
-  const backLink = document.querySelector('.back-link a');
-  if (backLink) {
-    backLink.addEventListener('mouseenter', function() {
-      this.style.transform = 'translateX(-5px)';
-      this.style.transition = 'all 0.3s ease';
-    });
-    backLink.addEventListener('mouseleave', function() {
-      this.style.transform = 'translateX(0)';
-    });
-  }
-
   console.log('📋 本名版プロフィールページが読み込まれました！');
 });

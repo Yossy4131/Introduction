@@ -1,12 +1,8 @@
 // Gallery Page JavaScript - 写真集ページ専用スクリプト
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Initialize common features
-  initScrollToTop();
-  initProfileImageInteraction();
-  createFloatingParticles();
-
   // Initialize gallery features
+  // (common features are already initialized automatically by common.js)
   renderPhotoGrid();
   initPhotoGallery();
   initBackButton();
