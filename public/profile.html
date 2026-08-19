@@ -10,7 +10,7 @@
 
       gtag('config', 'G-M268461XW6');
     </script>
-    
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>プロフィール</title>
@@ -20,24 +20,20 @@
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+
     <!-- Font Awesome for icons -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/profile.css">
   </head>
   <body>
-    <!-- Floating particles for effect -->
-    <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s; animation-duration: 12s;"></div>
-    <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 2s; animation-duration: 15s;"></div>
-    <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 4s; animation-duration: 13s;"></div>
-    <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 1s; animation-duration: 14s;"></div>
-    <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 3s; animation-duration: 16s;"></div>
-    <div class="particle" style="width: 5px; height: 5px; left: 15%; animation-delay: 5s; animation-duration: 17s;"></div>
-    <div class="particle" style="width: 4px; height: 4px; left: 65%; animation-delay: 3.5s; animation-duration: 11s;"></div>
-
     <!-- Scroll to top button -->
     <div class="scroll-to-top" id="scrollTop">
       <i class="fas fa-arrow-up" aria-hidden="true"></i>
@@ -45,20 +41,30 @@
 
     <div class="main-content">
       <!-- Profile Section -->
-      <div class="container section">
+      <div class="container section hero">
         <div class="profile-image">
           <img src="img/DSC_02281.JPG" alt="Profile Icon" decoding="async">
         </div>
 
         <h1>吉田 耀一</h1>
-        
         <p class="subtitle">System Engineer</p>
+
+        <div class="hero-links">
+          <a href="https://github.com/Yossy4131" class="link-button github" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            GitHub
+          </a>
+          <a href="mailto:y.yoshida1031@gmail.com" class="link-button email" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            Email
+          </a>
+        </div>
       </div>
 
       <!-- Basic Info Section -->
       <div class="container section">
         <div class="section-header">
-          <i class="fas fa-user" aria-hidden="true"></i>
+          <span class="section-icon"><i class="fas fa-user" aria-hidden="true"></i></span>
           基本情報
         </div>
         <div class="info-section">
@@ -84,33 +90,39 @@
       <!-- Skills Section -->
       <div class="container section">
         <div class="section-header">
-          <i class="fas fa-code" aria-hidden="true"></i>
+          <span class="section-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
           スキル
         </div>
         <div class="skills-grid">
           <div class="skill-card" data-skill="95">
             <div class="skill-icon"><i class="fab fa-html5" aria-hidden="true"></i></div>
             <div class="skill-name">HTML/CSS</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="95"></div></div>
           </div>
           <div class="skill-card" data-skill="90">
             <div class="skill-icon"><i class="fab fa-js-square" aria-hidden="true"></i></div>
             <div class="skill-name">JavaScript</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="90"></div></div>
           </div>
           <div class="skill-card" data-skill="85">
             <div class="skill-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
             <div class="skill-name">UI/UX Design</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="85"></div></div>
           </div>
           <div class="skill-card" data-skill="80">
             <div class="skill-icon"><i class="fab fa-python" aria-hidden="true"></i></div>
             <div class="skill-name">Python</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="80"></div></div>
           </div>
           <div class="skill-card" data-skill="75">
             <div class="skill-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
             <div class="skill-name">Dart</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="75"></div></div>
           </div>
           <div class="skill-card" data-skill="70">
             <div class="skill-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
             <div class="skill-name">SQL</div>
+            <div class="progress-bar"><div class="progress-fill" data-percent="70"></div></div>
           </div>
         </div>
       </div>
@@ -118,7 +130,7 @@
       <!-- Timeline Section -->
       <div class="container section">
         <div class="section-header">
-          <i class="fas fa-history" aria-hidden="true"></i>
+          <span class="section-icon"><i class="fas fa-history" aria-hidden="true"></i></span>
           経歴
         </div>
         <div class="timeline">
@@ -144,7 +156,7 @@
       <!-- Contact Section -->
       <div class="container section">
         <div class="section-header">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <span class="section-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
           連絡先
         </div>
         <div class="links">
@@ -167,19 +179,23 @@
         </div>
       </div>
 
-      <!-- 作成サイト一覧へのリンク -->
-      <div class="gallery-link">
-        <a href="websites.html" class="gallery-button websites">
-          <i class="fas fa-laptop-code" aria-hidden="true"></i>
-          作成サイト一覧
+      <!-- Navigation cards -->
+      <div class="nav-cards">
+        <a href="websites.html" class="nav-card">
+          <div class="nav-card-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+          <div class="nav-card-text">
+            <div class="nav-card-title">作成サイト一覧</div>
+            <div class="nav-card-desc">これまでに作成したWebサイト・アプリの一覧</div>
+          </div>
+          <i class="fas fa-chevron-right nav-card-arrow" aria-hidden="true"></i>
         </a>
-      </div>
-
-      <!-- 愛車写真集へのリンク -->
-      <div class="gallery-link">
-        <a href="car-gallery.html" class="gallery-button">
-          <i class="fas fa-images" aria-hidden="true"></i>
-          愛車写真集
+        <a href="car-gallery.html" class="nav-card">
+          <div class="nav-card-icon car"><i class="fas fa-images" aria-hidden="true"></i></div>
+          <div class="nav-card-text">
+            <div class="nav-card-title">愛車写真集</div>
+            <div class="nav-card-desc">ホンダ CR-Z ZF1 の写真集</div>
+          </div>
+          <i class="fas fa-chevron-right nav-card-arrow" aria-hidden="true"></i>
         </a>
       </div>
     </div>

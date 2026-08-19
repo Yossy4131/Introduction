@@ -10,7 +10,7 @@
 
       gtag('config', 'G-3HJ44HRE10');
     </script>
-    
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>作成サイト一覧</title>
@@ -19,22 +19,20 @@
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+
     <!-- Font Awesome for icons -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/websites.css">
   </head>
   <body>
-    <!-- Floating particles for effect -->
-    <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s; animation-duration: 12s;"></div>
-    <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 2s; animation-duration: 15s;"></div>
-    <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 4s; animation-duration: 13s;"></div>
-    <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 1s; animation-duration: 14s;"></div>
-    <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 3s; animation-duration: 16s;"></div>
-
     <!-- Scroll to top button -->
     <div class="scroll-to-top" id="scrollTop">
       <i class="fas fa-arrow-up" aria-hidden="true"></i>
@@ -55,8 +53,8 @@
       <div class="websites-grid">
         <!-- Website Card 1 -->
         <div class="website-card">
-          <div class="website-image">
-            <i class="fas fa-globe" aria-hidden="true"></i>
+          <div class="website-thumb">
+            <img src="img/portfolio/introduction.jpg" alt="自己紹介サイトのスクリーンショット" loading="lazy" decoding="async">
           </div>
           <div class="website-content">
             <h3 class="website-title">自己紹介サイト</h3>
@@ -84,8 +82,8 @@
 
         <!-- Website Card 2 -->
         <div class="website-card">
-          <div class="website-image">
-            <i class="fas fa-clock" aria-hidden="true"></i>
+          <div class="website-thumb">
+            <img src="img/portfolio/pomodoro.jpg" alt="ポモドーロタイマーのスクリーンショット" loading="lazy" decoding="async">
           </div>
           <div class="website-content">
             <h3 class="website-title">ポモドーロタイマー</h3>
@@ -112,8 +110,8 @@
 
         <!-- Website Card 3 -->
         <div class="website-card">
-          <div class="website-image">
-            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+          <div class="website-thumb">
+            <img src="img/portfolio/calendarimu.jpg" alt="カレンダリームのスクリーンショット" loading="lazy" decoding="async">
           </div>
           <div class="website-content">
             <h3 class="website-title">カレンダリーム</h3>
@@ -140,8 +138,8 @@
 
         <!-- Website Card 4 -->
         <div class="website-card">
-          <div class="website-image">
-            <i class="fas fa-car" aria-hidden="true"></i>
+          <div class="website-thumb">
+            <img src="img/portfolio/carlovers.jpg" alt="CarLoversのスクリーンショット" loading="lazy" decoding="async">
           </div>
           <div class="website-content">
             <h3 class="website-title">CarLovers</h3>
@@ -169,8 +167,8 @@
 
         <!-- Website Card 5 -->
         <div class="website-card">
-          <div class="website-image">
-            <i class="fas fa-gamepad" aria-hidden="true"></i>
+          <div class="website-thumb">
+            <img src="img/portfolio/svarga.jpg" alt="Svarga Lethalのスクリーンショット" loading="lazy" decoding="async">
           </div>
           <div class="website-content">
             <h3 class="website-title">Svarga Lethal</h3>
@@ -198,7 +196,7 @@
 
         <!-- Website Card 6 -->
         <div class="website-card">
-          <div class="website-image">
+          <div class="website-thumb website-thumb-fallback">
             <i class="fas fa-cogs" aria-hidden="true"></i>
           </div>
           <div class="website-content">
@@ -223,7 +221,7 @@
 
         <!-- Website Card 7 -->
         <div class="website-card">
-          <div class="website-image">
+          <div class="website-thumb website-thumb-fallback">
             <i class="fas fa-columns" aria-hidden="true"></i>
           </div>
           <div class="website-content">
@@ -249,8 +247,8 @@
         </div>
 
         <!-- Website Card 8 -->
-        <div class="website-card">
-          <div class="website-image">
+        <div class="website-card website-card-soon">
+          <div class="website-thumb website-thumb-fallback">
             <i class="fas fa-project-diagram" aria-hidden="true"></i>
           </div>
           <div class="website-content">

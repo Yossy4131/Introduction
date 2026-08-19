@@ -3,25 +3,17 @@
 // Scroll to top button
 function initScrollToTop() {
   const scrollTopBtn = document.getElementById('scrollTop');
-  
+
   if (!scrollTopBtn) return;
-  
+
   window.addEventListener('scroll', () => {
     if (window.pageYOffset > 300) {
       scrollTopBtn.classList.add('visible');
     } else {
       scrollTopBtn.classList.remove('visible');
     }
-    
-    // Parallax effect on scroll
-    const scrolled = window.pageYOffset;
-    const particles = document.querySelectorAll('.particle');
-    particles.forEach((particle, index) => {
-      const speed = 0.5 + (index * 0.1);
-      particle.style.transform = `translateY(${scrolled * speed}px)`;
-    });
   });
-  
+
   scrollTopBtn.addEventListener('click', () => {
     window.scrollTo({
       top: 0,
@@ -30,48 +22,24 @@ function initScrollToTop() {
   });
 }
 
-// Profile image rotation
+// Profile image click easter egg (subtle tilt)
 function initProfileImageInteraction() {
   const profileImage = document.querySelector('.profile-image');
   if (!profileImage) return;
-  
-  let rotation = 0;
-  
+
   profileImage.addEventListener('click', () => {
-    rotation += 360;
-    profileImage.style.transition = 'transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
-    profileImage.style.transform = `rotate(${rotation}deg)`;
-  });
-}
-
-// Create floating particles dynamically
-function createFloatingParticles() {
-  function createParticle() {
-    if (document.hidden) return;
-
-    const particle = document.createElement('div');
-    particle.className = 'particle';
-    particle.style.width = Math.random() * 4 + 2 + 'px';
-    particle.style.height = particle.style.width;
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.animationDuration = Math.random() * 5 + 10 + 's';
-    particle.style.animationDelay = Math.random() * 5 + 's';
-    document.body.appendChild(particle);
-    
-    // Remove after animation
+    profileImage.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    profileImage.style.transform = 'scale(1.08) rotate(-6deg)';
     setTimeout(() => {
-      particle.remove();
-    }, 20000);
-  }
-  
-  // Add new particles periodically
-  setInterval(createParticle, 3000);
+      profileImage.style.transform = '';
+    }, 500);
+  });
 }
 
 // Add ripple effect to buttons
 function initRippleEffect() {
   const linkButtons = document.querySelectorAll('.link-button');
-  
+
   linkButtons.forEach(button => {
     button.addEventListener('click', function(e) {
       const ripple = document.createElement('span');
@@ -79,22 +47,23 @@ function initRippleEffect() {
       const size = Math.max(rect.width, rect.height);
       const x = e.clientX - rect.left - size / 2;
       const y = e.clientY - rect.top - size / 2;
-      
+
       ripple.style.width = ripple.style.height = size + 'px';
       ripple.style.left = x + 'px';
       ripple.style.top = y + 'px';
       ripple.style.position = 'absolute';
       ripple.style.borderRadius = '50%';
-      ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+      ripple.style.background = 'rgba(14, 165, 233, 0.25)';
       ripple.style.transform = 'scale(0)';
       ripple.style.animation = 'ripple 0.6s ease-out';
-      
+      ripple.style.pointerEvents = 'none';
+
       this.appendChild(ripple);
-      
+
       setTimeout(() => ripple.remove(), 600);
     });
   });
-  
+
   // Add ripple animation
   if (!document.getElementById('ripple-style')) {
     const rippleStyle = document.createElement('style');
@@ -102,7 +71,7 @@ function initRippleEffect() {
     rippleStyle.textContent = `
       @keyframes ripple {
         to {
-          transform: scale(2);
+          transform: scale(2.2);
           opacity: 0;
         }
       }
@@ -114,10 +83,10 @@ function initRippleEffect() {
 // Typing effect
 function typingEffect(element, text, speed = 100, delay = 500) {
   if (!element) return;
-  
+
   element.textContent = '';
   let charIndex = 0;
-  
+
   function typeWriter() {
     if (charIndex < text.length) {
       element.textContent += text.charAt(charIndex);
@@ -125,7 +94,7 @@ function typingEffect(element, text, speed = 100, delay = 500) {
       setTimeout(typeWriter, speed);
     }
   }
-  
+
   setTimeout(typeWriter, delay);
 }
 
@@ -133,9 +102,8 @@ function typingEffect(element, text, speed = 100, delay = 500) {
 function initCommonFeatures() {
   initScrollToTop();
   initProfileImageInteraction();
-  createFloatingParticles();
   initRippleEffect();
-  
+
   console.log('🎨 共通機能が読み込まれました！');
 }
 

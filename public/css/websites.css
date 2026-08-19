@@ -8,91 +8,112 @@
 /* ===== Header Section ===== */
 .header-section {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 44px;
   position: relative;
+  padding: 40px 30px;
 }
 
 .header-section .back-button {
   position: absolute;
-  left: 20px;
-  top: 20px;
+  left: 24px;
+  top: 24px;
 }
 
 .page-title {
-  font-size: 2.5em;
-  margin-bottom: 15px;
-  color: #0288d1;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: 2.1em;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
 }
 
 .page-subtitle {
-  font-size: 1.1em;
-  color: #555;
-  margin-top: 10px;
+  font-size: 1em;
+  color: var(--color-text-muted);
 }
 
 /* ===== Websites Grid ===== */
 .websites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
-  gap: 30px;
-  margin-top: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 26px;
 }
 
 /* ===== Website Card ===== */
 .website-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(2, 136, 209, 0.1);
-  transition: all 0.3s ease;
+  background: var(--color-surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: all 0.35s var(--ease-standard);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  overflow: hidden;
 }
 
 .website-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-  border-color: rgba(2, 136, 209, 0.3);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(14, 165, 233, 0.3);
 }
 
-/* ===== Website Image/Icon ===== */
-.website-image {
+.website-card-soon {
+  opacity: 0.7;
+}
+
+/* ===== Thumbnail ===== */
+.website-thumb {
+  position: relative;
   width: 100%;
-  height: 150px;
-  background: linear-gradient(135deg, #00b8d4 0%, #0288d1 100%);
-  border-radius: 15px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--gradient-brand);
+}
+
+.website-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s var(--ease-standard);
+}
+
+.website-card:hover .website-thumb img {
+  transform: scale(1.06);
+}
+
+.website-thumb-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4em;
-  color: white;
-  box-shadow: 0 4px 15px rgba(2, 136, 209, 0.3);
+  font-size: 3.2em;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* ===== Website Content ===== */
 .website-content {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
+  padding: 22px;
+  flex: 1;
 }
 
 .website-title {
-  font-size: 1.6em;
-  color: #0288d1;
+  font-size: 1.25em;
+  font-weight: 800;
   margin: 0;
-  font-weight: 700;
+  letter-spacing: -0.01em;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 
 .website-description {
-  color: #555;
+  color: var(--color-text-muted);
   line-height: 1.6;
-  font-size: 0.95em;
+  font-size: 0.87em;
   margin: 0;
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -102,105 +123,94 @@
 .website-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 5px;
+  gap: 6px;
+  margin-top: 2px;
 }
 
 .tech-tag {
-  background: linear-gradient(135deg, #00b8d4 0%, #0288d1 100%);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.85em;
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75em;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(2, 136, 209, 0.3);
   white-space: nowrap;
 }
 
 /* ===== Website Links ===== */
 .website-links {
   display: flex;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
   flex-wrap: wrap;
 }
 
 .website-link-button {
   flex: 1;
-  min-width: 120px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #0288d1;
-  border: 2px solid #0288d1;
-  padding: 10px 20px;
-  border-radius: 25px;
-  font-size: 0.9em;
-  font-weight: 600;
+  min-width: 110px;
+  background: rgba(15, 23, 42, 0.035);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82em;
+  font-weight: 700;
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(2, 136, 209, 0.2);
+  gap: 7px;
+  transition: all 0.25s var(--ease-standard);
 }
 
 .website-link-button:hover {
-  background: #0288d1;
+  background: var(--color-primary);
   color: white;
+  border-color: var(--color-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(2, 136, 209, 0.4);
+  box-shadow: var(--shadow-md);
 }
 
 .website-link-button.github {
-  border-color: #333;
-  color: #333;
+  color: #24292f;
 }
 
 .website-link-button.github:hover {
-  background: #333;
+  background: #24292f;
   color: white;
+  border-color: #24292f;
 }
 
 /* ===== Responsive Design ===== */
 @media (max-width: 768px) {
   .main-content {
-    padding: 20px 15px;
+    padding: 24px 16px;
   }
 
   .header-section {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
+    padding: 30px 20px;
   }
 
   .header-section .back-button {
     position: static;
-    margin: 0 auto 20px;
+    margin: 0 auto 18px;
     display: inline-flex;
   }
 
   .page-title {
-    font-size: 2em;
+    font-size: 1.7em;
   }
 
   .page-subtitle {
-    font-size: 1em;
+    font-size: 0.9em;
   }
 
   .websites-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .website-card {
-    padding: 20px;
-  }
-
-  .website-image {
-    height: 120px;
-    font-size: 3em;
-  }
-
-  .website-title {
-    font-size: 1.4em;
+    gap: 18px;
   }
 
   .website-links {
@@ -209,20 +219,5 @@
 
   .website-link-button {
     width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .page-title {
-    font-size: 1.8em;
-  }
-
-  .website-card {
-    padding: 15px;
-  }
-
-  .website-image {
-    height: 100px;
-    font-size: 2.5em;
   }
 }
